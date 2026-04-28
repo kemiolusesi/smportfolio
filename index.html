@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kemi Olusesi — Social Media Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black: #0A0A0A;
+  --white: #F5F0E8;
+  --acid: #C8F53E;
+  --pink: #FF3CAC;
+  --blue: #3CE4F5;
+  --orange: #FF6B2B;
+  --mid: #1A1A1A;
+  --muted: #5A5A5A;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CURSOR */
+#cursor-dot {
+  position: fixed; top: 0; left: 0; z-index: 9999;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--acid); pointer-events: none;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: difference;
+  transition: width 0.25s, height 0.25s;
+}
+#cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 9998;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1.5px solid rgba(200,245,62,0.5);
+  pointer-events: none;
+  transform: translate(-50%,-50%);
+  transition: width 0.25s, height 0.25s, border-color 0.25s;
+}
+body.hovering #cursor-dot { width: 16px; height: 16px; }
+body.hovering #cursor-ring { width: 54px; height: 54px; border-color: var(--acid); }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.25rem 3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  background: rgba(10,10,10,0.78);
+  transition: padding 0.35s ease;
+}
+nav.scrolled { padding: 0.75rem 3rem; }
+.nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.1em; color: var(--acid); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: rgba(245,240,232,0.55); text-decoration: none;
+  font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase;
+  transition: color 0.2s; position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 1px; background: var(--acid); transition: width 0.3s ease;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  padding: 7rem 3rem 4rem;
+  position: relative; overflow: hidden;
+  align-items: center; gap: 2rem;
+}
+
+.orb {
+  position: absolute; border-radius: 50%; pointer-events: none; will-change: transform;
+}
+.orb-1 { width: 600px; height: 600px; top: -20%; right: -10%; background: radial-gradient(circle, rgba(200,245,62,0.13) 0%, transparent 70%); }
+.orb-2 { width: 420px; height: 420px; bottom: -5%; left: -8%; background: radial-gradient(circle, rgba(255,60,172,0.09) 0%, transparent 70%); }
+.orb-3 { width: 280px; height: 280px; top: 30%; left: 38%; background: radial-gradient(circle, rgba(60,228,245,0.08) 0%, transparent 70%); }
+
+.particle {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  animation: pfloat var(--dur, 8s) ease-in-out infinite var(--delay, 0s);
+}
+@keyframes pfloat {
+  0%,100% { transform: translateY(0) scale(1); opacity: 0.4; }
+  50%      { transform: translateY(-28px) scale(1.2); opacity: 0.85; }
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--acid); border: 1px solid var(--acid);
+  padding: 0.35rem 0.9rem; border-radius: 999px; margin-bottom: 1.5rem;
+  animation: tagPulse 3s ease-in-out infinite;
+}
+@keyframes tagPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(200,245,62,0); }
+  50%      { box-shadow: 0 0 14px 4px rgba(200,245,62,0.22); }
+}
+
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 9vw, 9rem);
+  line-height: 0.92; letter-spacing: 0.02em; margin-bottom: 1.5rem;
+  will-change: transform;
+}
+.hero h1 span { color: var(--acid); display: block; }
+.hero-sub { font-size: 1.05rem; line-height: 1.8; color: rgba(245,240,232,0.65); max-width: 440px; margin-bottom: 2.5rem; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+
+.btn-primary {
+  background: var(--acid); color: var(--black);
+  padding: 0.85rem 2rem; border: none; border-radius: 999px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+  cursor: none; text-decoration: none; display: inline-block;
+  transition: transform 0.22s, box-shadow 0.22s; letter-spacing: 0.04em;
+}
+.btn-primary:hover { transform: scale(1.06); box-shadow: 0 0 28px rgba(200,245,62,0.4); }
+
+.btn-outline {
+  background: transparent; color: var(--white);
+  padding: 0.85rem 2rem; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; cursor: none;
+  text-decoration: none; display: inline-block;
+  transition: border-color 0.22s, background 0.22s; letter-spacing: 0.04em;
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.05); }
+
+.hero-right { display: flex; flex-direction: column; gap: 1rem; align-items: flex-end; will-change: transform; }
+.hero-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; }
+
+.hero-stat {
+  background: var(--mid); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 1.5rem; cursor: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  will-change: transform; transform-style: preserve-3d;
+}
+.hero-stat:hover { border-color: rgba(255,255,255,0.18); box-shadow: 0 16px 44px rgba(0,0,0,0.45); }
+.hero-stat .num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; line-height: 1; margin-bottom: 0.3rem; }
+.hero-stat .num.acid   { color: var(--acid); }
+.hero-stat .num.pink   { color: var(--pink); }
+.hero-stat .num.blue   { color: var(--blue); }
+.hero-stat .num.orange { color: var(--orange); }
+.hero-stat .label { font-size: 0.78rem; color: rgba(245,240,232,0.5); letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* MARQUEE */
+.marquee-wrap { background: var(--acid); overflow: hidden; padding: 0.9rem 0; display: flex; }
+.marquee-track { display: flex; animation: mq 22s linear infinite; white-space: nowrap; flex-shrink: 0; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+.marquee-track span { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.15em; color: var(--black); padding: 0 2.5rem; }
+@keyframes mq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(42px); transition: opacity 0.78s cubic-bezier(0.22,1,0.36,1), transform 0.78s cubic-bezier(0.22,1,0.36,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.rd1 { transition-delay: 0.10s; }
+.rd2 { transition-delay: 0.20s; }
+.rd3 { transition-delay: 0.30s; }
+.rd4 { transition-delay: 0.40s; }
+.rd5 { transition-delay: 0.50s; }
+
+/* SECTIONS */
+section { padding: 6rem 3rem; }
+.section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+.section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1; letter-spacing: 0.02em; margin-bottom: 3rem; }
+
+/* PLATFORMS */
+.platforms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.platform-card {
+  background: var(--mid); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px; padding: 2rem 1.75rem;
+  position: relative; overflow: hidden; cursor: none;
+  transform-style: preserve-3d; will-change: transform;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.platform-card:hover { border-color: rgba(255,255,255,0.16); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+.platform-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.platform-card.ig::before { background: linear-gradient(90deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+.platform-card.tk::before { background: linear-gradient(90deg,#010101,#69C9D0,#EE1D52); }
+.platform-card.yt::before { background: #FF0000; }
+.platform-card.li::before { background: #0077B5; }
+.platform-card.tw::before { background: linear-gradient(90deg,#1DA1F2,#14171A); }
+.platform-card.fb::before { background: #1877F2; }
+.platform-card::after { content: ''; position: absolute; inset: 0; border-radius: 20px; background: linear-gradient(135deg,rgba(255,255,255,0.05) 0%,transparent 60%); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.platform-card:hover::after { opacity: 1; }
+
+.platform-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.platform-name { font-weight: 500; font-size: 1.1rem; margin-bottom: 0.4rem; }
+.platform-desc { font-size: 0.85rem; color: rgba(245,240,232,0.5); line-height: 1.6; margin-bottom: 1.25rem; }
+.platform-metric { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; }
+.platform-metric-label { font-size: 0.72rem; color: rgba(245,240,232,0.4); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* WORK */
+.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.work-card {
+  border-radius: 20px; padding: 2.5rem; position: relative; overflow: hidden;
+  min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end;
+  cursor: none; transform-style: preserve-3d; will-change: transform;
+  transition: box-shadow 0.35s;
+}
+.work-card.c1 { background: linear-gradient(135deg,#1a0533,#3D0070); }
+.work-card.c2 { background: linear-gradient(135deg,#0a1f0a,#0F4C1A); }
+.work-card.c3 { background: linear-gradient(135deg,#330a00,#7A1F00); }
+.work-card.c4 { background: linear-gradient(135deg,#001433,#003380); }
+.work-card::after { content: ''; position: absolute; inset: 0; border-radius: 20px; background: linear-gradient(135deg,rgba(255,255,255,0.07) 0%,transparent 55%); opacity: 0; transition: opacity 0.35s; pointer-events: none; }
+.work-card:hover::after { opacity: 1; }
+.work-card:hover { box-shadow: 0 28px 65px rgba(0,0,0,0.55); }
+
+.work-tag { display: inline-block; font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); margin-bottom: 0.75rem; width: fit-content; }
+.work-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; line-height: 1.05; margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+.work-card p { font-size: 0.85rem; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 1.25rem; }
+.work-metrics { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.work-metric .wm-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; }
+.work-metric .wm-lbl { font-size: 0.68rem; color: rgba(255,255,255,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+.work-card.c1 .wm-val { color: #CC88FF; }
+.work-card.c2 .wm-val { color: #88FF99; }
+.work-card.c3 .wm-val { color: #FF8866; }
+.work-card.c4 .wm-val { color: #66AAFF; }
+
+/* SKILLS */
+.skills-section { background: var(--mid); }
+.skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.skill-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem; border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.07); background: rgba(255,255,255,0.03);
+  font-size: 0.9rem; transition: border-color 0.22s, background 0.22s, transform 0.22s;
+}
+.skill-item:hover { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); transform: translateX(4px); }
+.skill-name { display: flex; align-items: center; gap: 0.75rem; }
+.skill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.skill-bar-wrap { width: 100px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; overflow: hidden; }
+.skill-bar { height: 100%; border-radius: 2px; background: var(--acid); width: 0; transition: width 1.3s cubic-bezier(0.22,1,0.36,1); }
+
+.tools-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.tool-badge {
+  padding: 0.5rem 1.1rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.82rem; color: rgba(245,240,232,0.75); cursor: none;
+  transition: border-color 0.22s, color 0.22s, transform 0.22s;
+}
+.tool-badge:hover { border-color: var(--acid); color: var(--acid); transform: translateY(-3px); }
+
+/* TESTIMONIALS */
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.testi-card {
+  background: var(--mid); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 20px; padding: 2rem; cursor: none;
+  transition: transform 0.35s, box-shadow 0.35s, border-color 0.35s;
+}
+.testi-card:hover { transform: translateY(-7px); box-shadow: 0 24px 55px rgba(0,0,0,0.45); border-color: rgba(255,255,255,0.14); }
+.testi-quote { font-size: 0.95rem; line-height: 1.7; color: rgba(245,240,232,0.75); margin-bottom: 1.5rem; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 0.75rem; }
+.testi-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 0.85rem; }
+.testi-name { font-size: 0.88rem; font-weight: 500; }
+.testi-role { font-size: 0.75rem; color: rgba(245,240,232,0.45); }
+
+/* CONTACT */
+.contact-section { background: var(--acid); color: var(--black); text-align: center; padding: 6rem 3rem; position: relative; overflow: hidden; }
+.contact-section .section-label { color: rgba(0,0,0,0.5); }
+.contact-section .section-title { color: var(--black); margin-bottom: 1.5rem; }
+.contact-section p { font-size: 1.05rem; color: rgba(0,0,0,0.65); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.8; }
+.contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.contact-link {
+  background: var(--black); color: var(--acid); padding: 0.85rem 2rem; border-radius: 999px;
+  text-decoration: none; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+  transition: transform 0.22s, box-shadow 0.22s; cursor: none;
+}
+.contact-link:hover { transform: scale(1.06) translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,0.3); }
+
+.c-orb { position: absolute; border-radius: 50%; background: rgba(0,0,0,0.06); pointer-events: none; animation: cOrb 8s ease-in-out infinite; }
+.c-orb:nth-child(2) { animation-delay: 3s; animation-direction: reverse; }
+@keyframes cOrb { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px,-20px); } }
+
+/* FOOTER */
+footer {
+  background: var(--black); border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem; color: rgba(245,240,232,0.35);
+}
+
+/* ENTRY */
+@keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+.hero-left > * { animation: fadeUp 0.85s cubic-bezier(0.22,1,0.36,1) both; }
+.hero-left > *:nth-child(1) { animation-delay: 0.15s; }
+.hero-left > *:nth-child(2) { animation-delay: 0.28s; }
+.hero-left > *:nth-child(3) { animation-delay: 0.42s; }
+.hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+.hero-right { animation: fadeUp 0.85s 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── WORK SAMPLES ── */
+.samples-section { background: var(--black); }
+.filter-tabs {
+  display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem;
+}
+.filter-btn {
+  padding: 0.5rem 1.2rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15);
+  background: transparent; color: rgba(245,240,232,0.6); font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; cursor: none;
+  transition: all 0.22s;
+}
+.filter-btn:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+.filter-btn.active { background: var(--acid); border-color: var(--acid); color: var(--black); font-weight: 500; }
+
+.samples-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.sample-card {
+  border-radius: 16px; overflow: hidden; position: relative;
+  cursor: none; aspect-ratio: 4/5;
+  background: var(--mid);
+  transition: transform 0.3s, box-shadow 0.3s;
+  will-change: transform;
+}
+.sample-card.landscape { aspect-ratio: 16/9; grid-column: span 2; }
+.sample-card.square    { aspect-ratio: 1/1; }
+
+.sample-card:hover { transform: scale(1.03); box-shadow: 0 20px 50px rgba(0,0,0,0.6); }
+.sample-card[data-hidden="true"] { display: none; }
+
+/* Inner post mockup */
+.sample-inner {
+  width: 100%; height: 100%; position: relative;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden;
+}
+.sample-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; overflow: hidden;
+}
+
+.g1  { background: linear-gradient(135deg,#1a0026,#6B0055,#FF3CAC); }
+.g2  { background: linear-gradient(135deg,#001a10,#004d2e,#C8F53E); }
+.g3  { background: linear-gradient(160deg,#0d0025,#2E0066,#6633CC); }
+.g4  { background: linear-gradient(135deg,#1a0800,#5C1C00,#FF6B2B); }
+.g5  { background: linear-gradient(135deg,#001520,#003D5C,#3CE4F5); }
+.g6  { background: linear-gradient(150deg,#0a0014,#290052,#8A44FF); }
+.g7  { background: linear-gradient(135deg,#1a1000,#4a2e00,#FFBB00); }
+.g8  { background: linear-gradient(135deg,#001a00,#003300,#00CC44); }
+.g9  { background: linear-gradient(160deg,#20000d,#660033,#FF3366); }
+.g10 { background: linear-gradient(135deg,#000d1a,#002952,#0066FF); }
+.g11 { background: linear-gradient(135deg,#180018,#4d004d,#CC00CC); }
+.g12 { background: linear-gradient(135deg,#1a0a00,#552000,#FF4400); }
+
+
+.shape {
+  position: absolute; border-radius: 50%; opacity: 0.3;
+  pointer-events: none;
+}
+
+/* Platform badge */
+.sample-platform-badge {
+  position: absolute; top: 10px; right: 10px;
+  font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.25rem 0.6rem; border-radius: 999px;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);
+  color: rgba(255,255,255,0.85); border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Simulated post header */
+.sample-header {
+  position: absolute; top: 10px; left: 10px;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.sample-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--acid); display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; font-weight: 700; color: var(--black); flex-shrink: 0;
+  border: 1.5px solid rgba(255,255,255,0.3);
+}
+.sample-handle { font-size: 0.65rem; color: rgba(255,255,255,0.85); font-weight: 500; }
+
+/* Caption overlay */
+.sample-overlay {
+  position: relative; z-index: 2;
+  padding: 1rem; background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%);
+}
+.sample-caption {
+  font-size: 0.75rem; line-height: 1.5; color: rgba(255,255,255,0.85);
+  margin-bottom: 0.5rem; display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.sample-meta {
+  display: flex; gap: 0.9rem; align-items: center;
+  font-size: 0.68rem; color: rgba(255,255,255,0.5);
+}
+.sample-meta span { display: flex; align-items: center; gap: 3px; }
+
+/* Content elements inside cards */
+.mock-text-block {
+  position: absolute; left: 12px; right: 12px; top: 50%;
+  transform: translateY(-55%);
+  text-align: center;
+}
+.mock-headline {
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.2rem, 3vw, 2rem);
+  line-height: 1; color: white; text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  margin-bottom: 0.4rem;
+}
+.mock-sub {
+  font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.mock-cta {
+  display: inline-block; margin-top: 0.6rem;
+  padding: 0.3rem 0.9rem; border-radius: 999px;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* Stat display card */
+.mock-stat-display {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.3rem; text-align: center;
+  padding: 1rem;
+}
+.mock-big-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 6vw, 4rem);
+  line-height: 1;
+}
+.mock-big-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7; }
+.mock-divider { width: 30px; height: 1px; background: rgba(255,255,255,0.3); margin: 0.3rem auto; }
+
+/* Carousel indicator dots */
+.carousel-dots {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; gap: 4px;
+}
+.carousel-dots span {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+.carousel-dots span.active { background: white; width: 14px; border-radius: 3px; }
+
+/* ── LIGHTBOX ── */
+#lightbox {
+  position: fixed; inset: 0; z-index: 10000;
+  background: rgba(0,0,0,0.92); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+#lightbox.open { opacity: 1; pointer-events: all; }
+
+.lb-inner {
+  background: var(--mid); border-radius: 24px; max-width: 520px; width: 90%;
+  border: 1px solid rgba(255,255,255,0.1); overflow: hidden;
+  transform: scale(0.92); transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+#lightbox.open .lb-inner { transform: scale(1); }
+
+.lb-preview {
+  width: 100%; aspect-ratio: 4/5; position: relative; overflow: hidden;
+}
+.lb-preview.landscape { aspect-ratio: 16/9; }
+.lb-body { padding: 1.5rem; }
+.lb-platform-tag {
+  display: inline-block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.25rem 0.7rem; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2); color: rgba(245,240,232,0.65);
+  margin-bottom: 0.75rem;
+}
+.lb-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 0.5rem; letter-spacing: 0.02em; }
+.lb-desc { font-size: 0.88rem; line-height: 1.7; color: rgba(245,240,232,0.6); margin-bottom: 1rem; }
+.lb-stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.lb-stat .lbs-val { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; }
+.lb-stat .lbs-lbl { font-size: 0.68rem; color: rgba(245,240,232,0.45); text-transform: uppercase; letter-spacing: 0.08em; }
+.lb-close {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+  color: var(--white); font-size: 1rem; cursor: none;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lb-close:hover { background: rgba(255,255,255,0.18); }
+
+@media (max-width: 900px) {
+  .samples-grid { grid-template-columns: repeat(2, 1fr); }
+  .sample-card.landscape { grid-column: span 2; }
+  .hero { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+  .hero-right { align-items: stretch; }
+  .platforms-grid { grid-template-columns: 1fr 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+  .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .testi-grid { grid-template-columns: 1fr; }
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1.25rem; }
+  section { padding: 4rem 1.5rem; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+  body { cursor: auto; }
+  #cursor-dot, #cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">SESI</div>
+  <ul class="nav-links">
+    <li><a href="#platforms">Platforms</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#samples">Samples</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="heroSection" style="padding-top:7rem;">
+  <div class="orb orb-1" id="orb1"></div>
+  <div class="orb orb-2" id="orb2"></div>
+  <div class="orb orb-3" id="orb3"></div>
+  <div class="particle" style="width:6px;height:6px;background:var(--acid);top:18%;left:12%;--dur:7s;--delay:0s;"></div>
+  <div class="particle" style="width:4px;height:4px;background:var(--pink);top:65%;left:8%;--dur:9s;--delay:1.5s;"></div>
+  <div class="particle" style="width:5px;height:5px;background:var(--blue);top:40%;right:8%;--dur:6s;--delay:0.8s;"></div>
+  <div class="particle" style="width:3px;height:3px;background:var(--acid);top:78%;right:20%;--dur:11s;--delay:2s;"></div>
+  <div class="particle" style="width:7px;height:7px;background:var(--orange);top:24%;right:28%;--dur:8s;--delay:0.4s;"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Available for new projects</div>
+    <h1 id="heroTitle">KEMI<br><span>OLUSESI</span></h1>
+    <p class="hero-sub">Social Media Manager crafting bold digital narratives that convert  the audiences into communities, and communities into customers.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Work With Me</a>
+      <a href="#work" class="btn-outline">See My Work</a>
+    </div>
+  </div>
+
+  <div class="hero-right" id="heroRight">
+    <div class="hero-stat-grid">
+      <div class="hero-stat tilt"><div class="num acid" data-count="50" data-suffix="k+">0</div><div class="label">Total Reach</div></div>
+      <div class="hero-stat tilt"><div class="num pink" data-count="8.4" data-dec="1" data-suffix="%">0</div><div class="label">Avg. Engagement</div></div>
+      <div class="hero-stat tilt"><div class="num blue" data-count="50" data-suffix="+">0</div><div class="label">Campaigns Run</div></div>
+      <div class="hero-stat tilt"><div class="num orange" data-count="6" data-suffix="+">0</div><div class="label">Years Experience</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>CONTENT STRATEGY</span><span>·</span><span>BRAND VOICE</span><span>·</span><span>COMMUNITY GROWTH</span><span>·</span><span>PAID SOCIAL</span><span>·</span><span>INFLUENCER PARTNERSHIPS</span><span>·</span><span>DATA-DRIVEN CREATIVITY</span><span>·</span>
+    <span>CONTENT STRATEGY</span><span>·</span><span>BRAND VOICE</span><span>·</span><span>COMMUNITY GROWTH</span><span>·</span><span>PAID SOCIAL</span><span>·</span><span>INFLUENCER PARTNERSHIPS</span><span>·</span><span>DATA-DRIVEN CREATIVITY</span><span>·</span>
+  </div>
+</div>
+
+<!-- PLATFORMS -->
+<section id="platforms">
+  <div class="section-label reveal">Platform Expertise</div>
+  <div class="section-title reveal rd1">WHERE I THRIVE</div>
+  <div class="platforms-grid">
+    <div class="platform-card ig tilt reveal rd1"><span class="platform-icon">📸</span><div class="platform-name">Instagram</div><div class="platform-desc">Reels, carousels, and stories that stop the scroll. Building aesthetically cohesive feeds that reflect brand identity.</div><div class="platform-metric">15k</div><div class="platform-metric-label">Combined reach managed</div></div>
+    <div class="platform-card li tilt reveal rd1"><span class="platform-icon">💼</span><div class="platform-name">LinkedIn</div><div class="platform-desc">Thought leadership, B2B content, company page strategy, and executive personal branding.</div><div class="platform-metric">3×</div><div class="platform-metric-label">Avg. impression growth</div></div>
+    <div class="platform-card yt tilt reveal rd3"><span class="platform-icon">▶</span><div class="platform-name">YouTube</div><div class="platform-desc">Long-form video strategy, Shorts integration, SEO-optimised titles, and community management.</div><div class="platform-metric">80K</div><div class="platform-metric-label">Subscribers grown</div></div>
+    <div class="platform-card fb tilt reveal rd3"><span class="platform-icon">👥</span><div class="platform-name">Facebook</div><div class="platform-desc">Group management, paid campaign oversight, event promotion, and audience retargeting strategies.</div><div class="platform-metric">19+</div><div class="platform-metric-label">Ad campaigns managed</div></div>
+       <div class="platform-card tk tilt reveal rd2"><span class="platform-icon">🎵</span><div class="platform-name">TikTok</div><div class="platform-desc">Trend-savvy short-form video, sound strategy, and algorithm-friendly content that drives viral potential.</div><div class="platform-metric">8%</div><div class="platform-metric-label">Average engagement rate</div></div>
+    <div class="platform-card tw tilt reveal rd2"><span class="platform-icon">✦</span><div class="platform-name">X (Twitter)</div><div class="platform-desc">Real-time brand voice, community conversation, trending topics, and reactive content.</div><div class="platform-metric">69</div><div class="platform-metric-label">Followers built</div></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label reveal">Selected Work</div>
+  <div class="section-title reveal rd1">CAMPAIGNS<br>THAT LANDED</div>
+  <div class="work-grid">
+    <div class="work-card c3 tilt reveal rd1"><div class="work-tag">Instagram</div><h3>HEAD CHURCH SOCIAL MEDIA MANAGER & CONTENT CREATOR</h3><p>Leading digital presence for a central hub, architecting high-fidelity content across global communities.</p><div class="work-metrics"><div class="work-metric"><div class="wm-val">80%</div><div class="wm-lbl">Engagement</div></div><div class="work-metric"><div class="wm-val">150+</div><div class="wm-lbl">New FOllowers</div></div><div class="work-metric"><div class="wm-val">9%</div><div class="wm-lbl">CTR</div></div></div></div>
+      <div class="work-card c1 tilt reveal rd1"><div class="work-tag">Instagram · LinkedIn . Blog Community</div><h3>OUTSOURCING SOLUTIONS BRAND CAMPAIGN</h3><p>End-to-end social strategy for an outsourcing Solutions brand, to drive clients relationship, UGC amplification, and a 30-day content calendar.</p><div class="work-metrics"><div class="work-metric"><div class="wm-val">500+</div><div class="wm-lbl">Impressions</div></div><div class="work-metric"><div class="wm-val">95%</div><div class="wm-lbl">Sales Lift</div></div><div class="work-metric"><div class="wm-val">60+</div><div class="wm-lbl">New Followers</div></div></div></div>
+    <div class="work-card c2 tilt reveal rd2"><div class="work-tag">LinkedIn · Twitter . Blog Community </div><h3>FINTECH BRAND AUTHORITY BUILD</h3><p>Transformed a fintech startup's social presence into a trusted industry voice through thought leadership and CEO personal branding.</p><div class="work-metrics"><div class="work-metric"><div class="wm-val">5×</div><div class="wm-lbl">Profile Views</div></div><div class="work-metric"><div class="wm-val">150</div><div class="wm-lbl">Followers +3mo</div></div><div class="work-metric"><div class="wm-val">15+</div><div class="wm-lbl">Media Mentions</div></div></div></div>
+    <div class="work-card c4 tilt reveal rd2"><div class="work-tag">All Platforms</div><h3>NGO AWARENESS DRIVE</h3><p>Multi-platform awareness campaign for a Nigerian NGO — organic + paid, raising donations and volunteer signups by a record margin.</p><div class="work-metrics"><div class="work-metric"><div class="wm-val">370</div><div class="wm-lbl">Reached</div></div><div class="work-metric"><div class="wm-val">₦1.2M</div><div class="wm-lbl">Donations Driven</div></div><div class="work-metric"><div class="wm-val">20+</div><div class="wm-lbl">Volunteers</div></div></div></div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="samples" class="samples-section">
+  <div class="section-label reveal">Portfolio</div>
+  <div class="section-title reveal rd1">WORK<br>SAMPLES</div>
+
+  <!-- Filter tabs -->
+  <div class="filter-tabs reveal rd2">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="instagram">Instagram</button>
+    <button class="filter-btn" data-filter="tiktok">TikTok</button>
+    <button class="filter-btn" data-filter="linkedin">LinkedIn</button>
+    <button class="filter-btn" data-filter="twitter">X / Twitter</button>
+    <button class="filter-btn" data-filter="youtube">YouTube</button>
+  </div>
+
+  <div class="samples-grid" id="samplesGrid">
+
+    <!-- 1. IG – Beauty launch hero post -->
+    <div class="sample-card tilt reveal rd1"
+         data-platform="instagram"
+         data-title="Mimi Outsourcing LTD"
+         data-desc="Would you like your tasks to be humanized or ypu don't mind the new surge?"
+         data-s1="3.2K" data-l1="Saves"
+         data-s2="14.8%" data-l2="Engagement"
+         data-s3="82K" data-l3="Reach">
+      <div class="sample-inner">
+        <div class="sample-bg g1">
+          <div class="shape" style="width:180px;height:180px;background:rgba(255,255,255,0.08);top:-40px;right:-40px;"></div>
+          <div class="shape" style="width:100px;height:100px;background:rgba(255,60,172,0.3);bottom:60px;left:-20px;"></div>
+          <div class="mock-text-block">
+            <div class="mock-headline">THE SURGE.<br>AI</div>
+            <div class="mock-sub">Mimi Outsourcing Solutions</div>
+            <div class="mock-cta" style="background:var(--acid);color:#000;">Book a Service →</div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar">MOS</div>
+          <div class="sample-handle">@Mimi_outsourcing_solutions</div>
+        </div>
+        <div class="sample-platform-badge">Instagram</div>
+        <div class="sample-overlay">
+          <div class="sample-caption">AI vs Humans. Link in bio </div>
+          <div class="sample-meta"><span>❤️ 1.2K</span><span>💬 18</span><span>📤 25</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. instagram – viral trend -->
+    <div class="sample-card tilt reveal rd2"
+         data-platform="instagram"
+         data-title="The Sans Tribe"
+         data-desc="Journey back to the origin."
+         data-s1="1.1M" data-l1="Views"
+         data-s2="9.4%" data-l2="Like Rate"
+         data-s3="60+" data-l3="Shares">
+      <div class="sample-inner">
+        <div class="sample-bg g2">
+          <div class="shape" style="width:200px;height:200px;background:rgba(200,245,62,0.15);top:-50px;left:-50px;"></div>
+          <div class="mock-text-block">
+            <div class="mock-headline" style="color:var(--acid);">POV:</div>
+            <div class="mock-headline">YOU FOUND<br>YOUR ROOTS</div>
+            <div class="mock-sub" style="color:rgba(255,255,255,0.6);">WAY OF THE SANS</div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar" style="background:var(--blue);color:#000;">OC</div>
+          <div class="sample-handle">@oriirecollective</div>
+        </div>
+        <div class="sample-platform-badge">INSTAGRAM.FACEBOOK</div>
+        <div class="sample-overlay">
+          <div class="sample-caption">Heritage and Tribes...</div>
+          <div class="sample-meta"><span>❤️ 12k</span><span>💬 1K</span><span>🔁 300</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. LinkedIn – Thought leadership (landscape) -->
+    <div class="sample-card landscape tilt reveal rd1"
+         data-platform="Copy Writing"
+         data-landscape="true"
+         data-title="Thought Leadership Post"
+         data-desc="Ghostwritten copy for a fintech company. Data-led angle made it the highest-performing post in the company's history."
+         data-s1="48K" data-l1="Impressions"
+         data-s2="6.1%" data-l2="Engagement"
+         data-s3="312" data-l3="Reposts across social media platforms">
+      <div class="sample-inner">
+        <div class="sample-bg g5">
+          <div class="shape" style="width:300px;height:300px;background:rgba(60,228,245,0.1);top:-100px;right:-80px;"></div>
+          <div class="mock-text-block" style="text-align:left;left:5%;right:40%;">
+            <div style="font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(60,228,245,0.8);margin-bottom:0.4rem;">Data & AI Insight</div>
+            <div class="mock-headline" style="font-size:clamp(1rem,2.5vw,1.8rem);">DATA BACKUP<br>AND<br>REPLICATION</div>
+            <div class="mock-sub">Swipe →</div>
+          </div>
+          <div style="position:absolute;right:6%;top:50%;transform:translateY(-50%);text-align:center;">
+            <div style="width:80px;height:80px;border-radius:50%;background:rgba(60,228,245,0.15);border:2px solid rgba(60,228,245,0.3);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--blue);margin:0 auto 0.5rem;">CEO</div>
+            <div style="font-size:0.6rem;color:rgba(255,255,255,0.6);">Veeam Software<br>Data and AI Trust Company</div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar" style="background:var(--blue);color:#000;">VS</div>
+          <div class="sample-handle">Veeam Software · Data and AI Trust Company</div>
+        </div>
+        <div class="sample-platform-badge">Copy writing</div>
+        <div class="carousel-dots"><span class="active"></span><span></span><span></span><span></span></div>
+        <div class="sample-overlay">
+          <div class="sample-caption">All you need to get started</div>
+          <div class="sample-meta"><span>👍 1.8K</span><span>💬 214</span><span>🔁 312</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. IG – Engagement carousel -->
+    <div class="sample-card tilt reveal rd2"
+         data-platform="instagram"
+         data-title="This or That Carousel"
+         data-desc="Engagement-bait 'This or That' carousel for a poetry and photography brand. Boosted reach by 220%."
+         data-s1="900+" data-l1="Comments"
+         data-s2="220%" data-l2="Reach Boost"
+         data-s3="5.1K" data-l3="Saves">
+      <div class="sample-inner">
+        <div class="sample-bg g9">
+          <div class="shape" style="width:150px;height:150px;background:rgba(255,60,100,0.2);top:20px;right:10px;border-radius:30px;transform:rotate(20deg);"></div>
+          <div class="mock-text-block">
+            <div style="font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:0.5rem;">Tell us!</div>
+            <div class="mock-headline">THIS<br>OR<br>THAT?</div>
+            <div style="display:flex;gap:0.4rem;justify-content:center;margin-top:0.6rem;">
+              <span style="padding:0.3rem 0.7rem;border-radius:999px;background:rgba(255,255,255,0.15);font-size:0.6rem;">Poetry</span>
+              <span style="padding:0.3rem 0.7rem;border-radius:999px;background:rgba(255,255,255,0.15);font-size:0.6rem;">Nature</span>
+            </div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar">NS</div>
+          <div class="sample-handle">@noble_sceneries</div>
+        </div>
+        <div class="sample-platform-badge">Instagram</div>
+        <div class="carousel-dots"><span class="active"></span><span></span><span></span></div>
+        <div class="sample-overlay">
+          <div class="sample-caption">Life at a glance😌</div>
+          <div class="sample-meta"><span>❤️100+  </span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Twitter/X – Viral thread -->
+    <div class="sample-card tilt reveal rd3"
+         data-platform="twitter"
+         data-title="Viral Thread Strategy"
+         data-desc="Brand voice thread for a Afrocentric Brand. Punchy, relatable copy that got continued as the brand's weekly culture."
+         data-s1="2.4k" data-l1="Impressions"
+         data-s2="180+" data-l2="shares"
+         data-s3="3" data-l3="Media Pickups">
+      <div class="sample-inner">
+        <div class="sample-bg g10">
+          <div class="shape" style="width:120px;height:120px;background:rgba(0,100,255,0.2);bottom:60px;right:20px;"></div>
+          <div class="mock-text-block" style="text-align:left;left:10%;right:10%;">
+            <div style="font-size:0.6rem;color:rgba(255,255,255,0.5);margin-bottom:0.4rem;">🧵 Thread (1/7)</div>
+            <div class="mock-headline" style="font-size:clamp(0.9rem,2vw,1.4rem);">MYTH<br>OR<br>FACT.</div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar" style="background:var(--blue);color:#000;">OC</div>
+          <div class="sample-handle">@oriirecollective</div>
+        </div>
+        <div class="sample-platform-badge">INSTAGRAM</div>
+        <div class="sample-overlay">
+          <div class="sample-caption">🧵 Thread: How much do you know about your African Heritage</div>
+          <div class="sample-meta"><span>❤️ 31K</span><span>🔁 1.9K</span><span>💬 4.2K</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. YouTube – Thumbnail -->
+    <div class="sample-card tilt reveal rd1"
+         data-platform="youtube"
+         data-title="YouTube Travel Blog"
+         data-desc="Strategy for a travel vlog series driving a 14.2% CTR."
+         data-s1="14.2%" data-l1="CTR"
+         data-s2="1.1M" data-l2="Views"
+         data-s3="22K" data-l3="Subs Gained">
+      <div class="sample-inner">
+        <div class="sample-bg g4">
+          <div class="shape" style="width:200px;height:200px;background:rgba(255,100,0,0.2);top:-60px;left:-40px;"></div>
+          <div class="mock-text-block">
+            <div style="font-size:0.55rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,200,100,0.9);margin-bottom:0.3rem;">Travel Price Series · Ep 4</div>
+            <div class="mock-headline">I SPENT<br>48 HRS IN<br>LAGOS.</div>
+            <div class="mock-sub" style="color:rgba(255,200,100,0.7);">This happened 👀</div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar" style="background:var(--orange);color:#fff;">TP</div>
+          <div class="sample-handle">Travel Price Drops</div>
+        </div>
+        <div class="sample-platform-badge">YouTube</div>
+        <div class="sample-overlay">
+          <div class="sample-caption">Travelpricedrops highlights the best airlines, hotels and car rental services, along with detailed comparison of individual quality</div>
+          <div class="sample-meta"><span>👍 10k</span><span>💬 1.5K</span><span>👁 1.1M</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. IG – Stat/results graphic -->
+    <div class="sample-card tilt reveal rd2"
+         data-platform="instagram"
+         data-title="Annual Results"
+         data-desc="Branded results infographic shared to show global church leaders annually social growth."
+         data-s1="12K" data-l1="Saves"
+         data-s2="400%" data-l2="Share Rate"
+         data-s3="Recurring" data-l3="Format">
+      <div class="sample-inner">
+        <div class="sample-bg g3">
+          <div class="shape" style="width:250px;height:250px;background:rgba(102,51,204,0.25);top:-70px;right:-70px;"></div>
+          <div class="mock-stat-display">
+            <div style="font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.5rem;">2025 Recap 📊</div>
+            <div class="mock-big-num" style="color:var(--acid);">+220%</div>
+            <div class="mock-big-label">Follower Growth</div>
+            <div class="mock-divider"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;text-align:center;width:100%;">
+              <div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--pink);">4.2M</div><div style="font-size:0.55rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;">Impressions</div></div>
+              <div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--blue);">14.8%</div><div style="font-size:0.55rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;">Engagement</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar">LFC</div>
+          <div class="sample-handle">@LFC_Kano</div>
+        </div>
+        <div class="sample-platform-badge">Instagram</div>
+        <div class="sample-overlay">
+          <div class="sample-caption">2025 was massive 📈 Thank you 🙏✨</div>
+          <div class="sample-meta"><span>❤️ 1.9K</span><span>💬 301</span><span>📤 2.1K</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. LinkedIn – NGO Campaign (landscape) -->
+    <div class="sample-card landscape tilt reveal rd3"
+         data-platform="Instagram"
+         data-landscape="true"
+         data-title="Community Food Drive Awareness"
+         data-desc="Multi-platform banner for donations. Paired with a LinkedIn article that got 50+ views."
+         data-s1="₦1.5M" data-l1="Raised"
+         data-s2="50+" data-l2="Volunteers"
+         data-s3="100+ Lives" data-l3="Reached">
+      <div class="sample-inner">
+        <div class="sample-bg g8">
+          <div class="shape" style="width:280px;height:280px;background:rgba(0,200,68,0.1);bottom:-100px;left:-60px;"></div>
+          <div class="mock-text-block" style="text-align:center;left:5%;right:5%;">
+            <div style="font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(100,255,150,0.8);margin-bottom:0.5rem;">NGO Campaign · 2025</div>
+            <div class="mock-headline" style="color:white;">TOGETHER<br>WE BUILD</div>
+            <div class="mock-sub" style="color:rgba(255,255,255,0.65);margin-top:0.3rem;">Donate · Volunteer · Share</div>
+            <div style="margin-top:0.7rem;display:flex;justify-content:center;gap:0.5rem;">
+              <div class="mock-cta" style="background:rgba(0,200,68,0.3);color:#88FF99;border:1px solid #88FF99;">₦1.5M Raised</div>
+              <div class="mock-cta" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8);">20+ Volunteers</div>
+            </div>
+          </div>
+        </div>
+        <div class="sample-header">
+          <div class="sample-avatar" style="background:var(--acid);color:#000;">WH</div>
+          <div class="sample-handle">Weavers Hub</div>
+        </div>
+        <div class="sample-platform-badge">Instagram</div>
+        <div class="sample-overlay">
+          <div class="sample-caption">When a community decides to show up — magic happens. Thank you Nigeria. 🇳🇬</div>
+          <div class="sample-meta"><span>👍 250</span><span>🔁 15+</span><span>💬 120</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /samples-grid -->
+</section>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lb-inner" id="lbInner" style="position:relative;">
+    <button class="lb-close" id="lbClose">✕</button>
+    <div class="lb-preview" id="lbPreview"></div>
+    <div class="lb-body">
+      <div class="lb-platform-tag" id="lbPlatform"></div>
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-desc" id="lbDesc"></div>
+      <div class="lb-stats" id="lbStats"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills" class="skills-section">
+  <div class="section-label reveal">What I Bring</div>
+  <div class="section-title reveal rd1">SKILLS &<br>TOOLS</div>
+  <div class="skills-layout">
+    <div class="reveal rd2">
+      <ul class="skill-list" id="skillList">
+        <li class="skill-item"><div class="skill-name"><div class="skill-dot" style="background:var(--acid)"></div>Content Strategy</div><div class="skill-bar-wrap"><div class="skill-bar" data-w="95"></div></div></li>
+        <li class="skill-item"><div class="skill-name"><div class="skill-dot" style="background:var(--pink)"></div>Community Management</div><div class="skill-bar-wrap"><div class="skill-bar" style="background:var(--pink)" data-w="92"></div></div></li>
+        <li class="skill-item"><div class="skill-name"><div class="skill-dot" style="background:var(--blue)"></div>Analytics & Reporting</div><div class="skill-bar-wrap"><div class="skill-bar" style="background:var(--blue)" data-w="88"></div></div></li>
+        <li class="skill-item"><div class="skill-name"><div class="skill-dot" style="background:var(--orange)"></div>Paid Social Advertising</div><div class="skill-bar-wrap"><div class="skill-bar" style="background:var(--orange)" data-w="85"></div></div></li>
+        <li class="skill-item"><div class="skill-name"><div class="skill-dot" style="background:var(--acid)"></div>Influencer Marketing</div><div class="skill-bar-wrap"><div class="skill-bar" data-w="90"></div></div></li>
+        <li class="skill-item"><div class="skill-name"><div class="skill-dot" style="background:var(--pink)"></div>Video Content Direction</div><div class="skill-bar-wrap"><div class="skill-bar" style="background:var(--pink)" data-w="80"></div></div></li>
+        <li class="skill-item"><div class="skill-name"><div class="skill-dot" style="background:var(--blue)"></div>SEO & Hashtag Research</div><div class="skill-bar-wrap"><div class="skill-bar" style="background:var(--blue)" data-w="87"></div></div></li>
+      </ul>
+    </div>
+    <div class="reveal rd3">
+      <p style="color:rgba(245,240,232,0.55);font-size:0.9rem;margin-bottom:1.75rem;line-height:1.8;">A versatile toolkit covering the full creative-to-analytics pipeline — from building the idea to measuring its impact.</p>
+      <div style="margin-bottom:2rem;">
+        <div style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:1rem;">Design & Creative</div>
+        <div class="tools-grid"><span class="tool-badge">Canva</span><span class="tool-badge">Adobe Photoshop</span><span class="tool-badge">CapCut</span><span class="tool-badge">Figma</span><span class="tool-badge">Lightroom</span></div>
+      </div>
+      <div style="margin-bottom:2rem;">
+        <div style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:1rem;">Scheduling & Management</div>
+        <div class="tools-grid"><span class="tool-badge">Hootsuite</span><span class="tool-badge">Buffer</span><span class="tool-badge">Later</span><span class="tool-badge">Sprout Social</span><span class="tool-badge">Notion</span></div>
+      </div>
+      <div>
+        <div style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(245,240,232,0.4);margin-bottom:1rem;">Analytics</div>
+        <div class="tools-grid"><span class="tool-badge">Meta Ads Manager</span><span class="tool-badge">Google Analytics</span><span class="tool-badge">TikTok Insights</span><span class="tool-badge">Brandwatch</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="section-label reveal">Kind Words</div>
+  <div class="section-title reveal rd1">WHAT CLIENTS<br>SAY</div>
+  <div class="testi-grid">
+    <div class="testi-card reveal rd2"><p class="testi-quote">"Kemi is a content creator for the head church of LIving Faith in Kano State. SHe has been with us for 2 years now and its been exceptional. She doesn't just create the content, she thinks in systems. Our editorial calendar, KPI tracking, influencer pipeline — all running smooth because of Kemi's structure."</p><div class="testi-author"><div class="testi-avatar" style="background:rgba(255,60,172,0.15);color:var(--pink);">KZ</div><div><div class="testi-name">Kenedy Zerule</div><div class="testi-role">Media Lead, Living Faith Church, Kano, Nigeria</div></div></div></div>
+    <div class="testi-card reveal rd1"><p class="testi-quote">"Her role as a Social Media Manager for both Mimi VPA and Oriire Africa has been significant in our growth. With catchy designs, engaging content, and online interactions, she embodied our companies' ethos while playing a crucial role in our organic growth. Her contributions were often highlighted by the originality and relevance, making her an invaluable asset to our team."</p><div class="testi-author"><div class="testi-avatar" style="background:rgba(200,245,62,0.15);color:var(--acid);">VJ</div><div><div class="testi-name">Viki Johnson</div><div class="testi-role">HR Lead, Mimi Outsourcing LTD. Creative Adviser, Oriire Africa</div></div></div></div>
+    <div class="testi-card reveal rd3"><p class="testi-quote">"Kemi did a great job for me, I will hire her for future projects. She is detail-oriented, thorough, and reliable."</p><div class="testi-author"><div class="testi-avatar" style="background:rgba(60,228,245,0.15);color:var(--blue);">LK</div><div><div class="testi-name">Lisa Kaelin</div><div class="testi-role">Data Lead, XAi Louisville Metropolitan Area, US.</div></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="c-orb" style="width:280px;height:280px;top:-100px;right:-70px;"></div>
+  <div class="c-orb" style="width:200px;height:200px;bottom:-70px;left:-50px;"></div>
+  <div class="section-label reveal">Let's Connect</div>
+  <div class="section-title reveal rd1">READY TO GROW<br>YOUR BRAND?</div>
+  <p class="reveal rd2">Whether you need a full social strategy, a content overhaul, or just someone to finally make your brand stand out digitally — let's talk.</p>
+  <div class="contact-links reveal rd3">
+    <a href="mailto:thekemiolusesi@gmail.com" class="contact-link">Email Me</a>
+    <a href="https://linkedin.com/in/kemi-olusesi" class="contact-link">LinkedIn</a>
+    <a href="https://instagram.com/the_kemiolusesi" class="contact-link">Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Kemi Olusesi. All rights reserved.</span>
+  <span>Built with intention. Designed to impress.</span>
+</footer>
+
+<script>
+/* ── CUSTOM CURSOR ── */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+(function loopCursor() {
+  rx += (mx - rx) * 0.13;
+  ry += (my - ry) * 0.13;
+  dot.style.left  = mx + 'px';
+  dot.style.top   = my + 'px';
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(loopCursor);
+})();
+
+document.querySelectorAll('a, button, .tilt, .tool-badge, .hero-stat').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+});
+
+/* ── NAV SHRINK ── */
+const nav = document.getElementById('mainNav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60), { passive: true });
+
+/* ── HERO MOUSE PARALLAX ── */
+const heroSec   = document.getElementById('heroSection');
+const heroTitle = document.getElementById('heroTitle');
+const heroRight = document.getElementById('heroRight');
+const orb1 = document.getElementById('orb1');
+const orb2 = document.getElementById('orb2');
+const orb3 = document.getElementById('orb3');
+let hx = 0, hy = 0, thx = 0, thy = 0;
+
+heroSec.addEventListener('mousemove', e => {
+  const r = heroSec.getBoundingClientRect();
+  thx = (e.clientX - r.left  - r.width  / 2) / r.width;
+  thy = (e.clientY - r.top   - r.height / 2) / r.height;
+});
+heroSec.addEventListener('mouseleave', () => { thx = 0; thy = 0; });
+
+(function loopHero() {
+  hx += (thx - hx) * 0.06;
+  hy += (thy - hy) * 0.06;
+  heroTitle.style.transform = `translate(${hx * -18}px, ${hy * -12}px)`;
+  heroRight.style.transform = `translate(${hx * 12}px,  ${hy * 9}px)`;
+  orb1.style.transform      = `translate(${hx * 34}px,  ${hy * 24}px)`;
+  orb2.style.transform      = `translate(${hx * -22}px, ${hy * -17}px)`;
+  orb3.style.transform      = `translate(${hx * 20}px,  ${hy * 15}px)`;
+  requestAnimationFrame(loopHero);
+})();
+
+/* ── SCROLL PARALLAX on hero title ── */
+window.addEventListener('scroll', () => {
+  if (scrollY < window.innerHeight) {
+    heroTitle.style.transform = `translateY(${scrollY * 0.2}px)`;
+  }
+}, { passive: true });
+
+/* ── 3D CARD TILT ── */
+document.querySelectorAll('.tilt').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const r  = card.getBoundingClientRect();
+    const cx = (e.clientX - r.left) / r.width  - 0.5;
+    const cy = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transition = 'box-shadow 0.3s, border-color 0.3s';
+    card.style.transform  = `perspective(700px) rotateY(${cx*13}deg) rotateX(${cy*-11}deg) scale(1.025)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform 0.6s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s';
+    card.style.transform  = 'perspective(700px) rotateY(0deg) rotateX(0deg) scale(1)';
+  });
+});
+
+/* ── SCROLL REVEAL ── */
+const revealObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+/* ── SKILL BARS ── */
+const barObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-bar').forEach((bar, i) => {
+        setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, i * 110);
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.skill-list').forEach(el => barObs.observe(el));
+
+/* ── WORK SAMPLES FILTER ── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    document.querySelectorAll('.sample-card').forEach(card => {
+      const show = filter === 'all' || card.dataset.platform === filter;
+      card.setAttribute('data-hidden', show ? 'false' : 'true');
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+/* ── LIGHTBOX ── */
+const lb       = document.getElementById('lightbox');
+const lbClose  = document.getElementById('lbClose');
+const lbPreview  = document.getElementById('lbPreview');
+const lbPlatform = document.getElementById('lbPlatform');
+const lbTitle    = document.getElementById('lbTitle');
+const lbDesc     = document.getElementById('lbDesc');
+const lbStats    = document.getElementById('lbStats');
+
+document.querySelectorAll('.sample-card').forEach(card => {
+  card.addEventListener('click', () => {
+    // Clone the inner preview into the lightbox
+    const inner = card.querySelector('.sample-inner').cloneNode(true);
+    lbPreview.innerHTML = '';
+    lbPreview.appendChild(inner);
+    if (card.dataset.landscape === 'true') lbPreview.classList.add('landscape');
+    else lbPreview.classList.remove('landscape');
+
+    lbPlatform.textContent = card.dataset.platform.charAt(0).toUpperCase() + card.dataset.platform.slice(1);
+    lbTitle.textContent    = card.dataset.title || '';
+    lbDesc.textContent     = card.dataset.desc  || '';
+
+    lbStats.innerHTML = '';
+    [[card.dataset.s1,card.dataset.l1],[card.dataset.s2,card.dataset.l2],[card.dataset.s3,card.dataset.l3]].forEach(([val,lbl]) => {
+      if (!val) return;
+      lbStats.innerHTML += `<div class="lb-stat"><div class="lbs-val">${val}</div><div class="lbs-lbl">${lbl}</div></div>`;
+    });
+
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
+lbClose.addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+function countUp(el) {
+  const target = parseFloat(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  const dec    = parseInt(el.dataset.dec  || 0);
+  const dur    = 1800;
+  const t0     = performance.now();
+  (function tick(now) {
+    const p   = Math.min((now - t0) / dur, 1);
+    const val = target * (1 - Math.pow(1 - p, 3));
+    el.textContent = (dec ? val.toFixed(dec) : Math.round(val)) + suffix;
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}
+
+const cntObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      cntObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.hero-stat-grid').forEach(el => cntObs.observe(el));
+</script>
+</body>
+</html>
